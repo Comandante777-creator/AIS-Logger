@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Разрешаем cleartext (не HTTPS) TCP-соединения для локальных сетей.
+  CTR / Kontek KSN55-C работает по plain TCP NMEA 0183.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Диапазон 192.168.x.x -->
+        <domain includeSubdomains="true">192.168.0.0/16</domain>
+    </domain-config>
+    <!-- Для всех остальных — cleartext разрешён (можно ограничить при необходимости) -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

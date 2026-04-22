@@ -1,0 +1,29 @@
+version: "3.8"
+
+# ──────────────────────────────────────────────────────────────────────────────
+#  Запуск:
+#    docker compose run --rm builder
+#
+#  APK появится в ./output/nmea_logger.apk
+# ──────────────────────────────────────────────────────────────────────────────
+
+services:
+  builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Версию Flutter можно переопределить:
+        # FLUTTER_VERSION: "3.24.5"
+        FLUTTER_VERSION: "3.24.5"
+    image: nmea-logger-builder:latest
+    volumes:
+      # Папка ./output на хосте ← сюда попадёт APK
+      - ./output:/output
+    # Кэшируем Gradle и pub между запусками (опционально)
+    # - gradle-cache:/root/.gradle
+    # - pub-cache:/opt/pub-cache
+
+# volumes:
+#   gradle-cache:
+#   pub-cache:
